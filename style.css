@@ -1,0 +1,328 @@
+:root {
+  --color-bg:            #FAF8F4;
+  --color-text:          #1C1814;
+  --color-text-muted:    #8C7D73;
+  --color-accent:        #B85C38;
+  --color-accent-hover:  #984A29;
+  --color-border:        #E6DDD5;
+  --color-photo-bg:      #D6C5B8;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4.5rem;
+
+  --content-width: 640px;
+  --radius-full:   9999px;
+
+  --transition-base: 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:            #161210;
+    --color-text:          #EDE7DF;
+    --color-text-muted:    #9C8D84;
+    --color-accent:        #D97A52;
+    --color-accent-hover:  #E99070;
+    --color-border:        #2C2118;
+    --color-photo-bg:      #38271F;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  flex: 1;
+  text-align: center;
+}
+
+.site-footer {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-xl);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+}
+
+.site-footer strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.photo-section {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0ms;
+}
+
+.social-nav {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 130ms;
+}
+
+.name-header {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 240ms;
+}
+
+.bio {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-section,
+  .social-nav,
+  .name-header,
+  .bio {
+    animation: none;
+  }
+}
+
+.photo-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+}
+
+.profile-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-photo-bg);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 0 0 3px var(--color-bg),
+    0 0 0 4px var(--color-border);
+}
+
+img.profile-photo {
+  display: block;
+  object-fit: cover;
+  width: 160px;
+  height: 160px;
+}
+
+.social-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 4px;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.social-link:hover {
+  color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.social-link:focus-visible {
+  color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  transform: translateY(-1px);
+}
+
+.social-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.name-header {
+  margin-bottom: var(--space-xl);
+}
+
+.name-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  font-variation-settings: 'opsz' 72;
+}
+
+.name-accent {
+  color: var(--color-accent);
+}
+
+.bio p {
+  margin-bottom: 2.75rem;
+  color: var(--color-text);
+  line-height: 1.85;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bio p.bio-intro {
+  font-size: 1.35rem;
+  line-height: 1.75;
+  margin-bottom: 4rem;
+}
+
+.bio .strengths-section {
+  margin-bottom: 2.75rem;
+}
+
+.bio .strengths-section > p {
+  margin-bottom: 1.25rem;
+}
+
+.bio .strengths p {
+  margin-bottom: 0.75rem;
+}
+
+.bio .strengths p:last-child {
+  margin-bottom: 0;
+}
+
+.bio strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.bio a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition:
+    text-decoration-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.bio a:hover {
+  text-decoration-color: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+}
+
+.bio a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+  color: var(--color-accent-hover);
+}
+
+.bio a strong {
+  color: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .container {
+    padding-top: var(--space-xl);
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+    padding-bottom: var(--space-lg);
+  }
+
+  .site-footer {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+    padding-bottom: var(--space-xl);
+  }
+
+  .profile-photo,
+  img.profile-photo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .name-heading {
+    font-size: 2.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .social-nav {
+    gap: var(--space-md);
+  }
+
+  .bio p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .bio p.bio-intro {
+    font-size: 1.15rem;
+    margin-bottom: 3rem;
+  }
+
+  .bio .strengths-section {
+    margin-bottom: 2rem;
+  }
+}
